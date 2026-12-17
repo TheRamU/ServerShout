@@ -66,6 +66,7 @@ message:
     success: "&a消息已发送，剩余 &f{0} &a数量为 &f{1}"
     success-free: "&a消息已发送!"
     sending: "&c上一条消息还未发送完成，请稍后再试!"
+    muted: "&c你已被禁言，无法发送消息!"
     failed: "&c消息发送失败!请稍后再试."
   join:
     expired: "&c该信息已过期!"

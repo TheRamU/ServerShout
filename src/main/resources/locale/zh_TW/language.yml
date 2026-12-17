@@ -66,6 +66,7 @@ message:
     success: "&a訊息已發送，剩餘 &f{0} &a數量為 &f{1}"
     success-free: "&a訊息已發送!"
     sending: "&c上一條訊息還未發送完成，請稍後再試!"
+    muted: "&c你已被禁言，無法發送訊息!"
     failed: "&c訊息發送失敗! 請稍後再試."
   join:
     expired: "&c此資訊已過期!"

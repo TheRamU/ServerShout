@@ -6,6 +6,7 @@ import net.kyori.adventure.text.serializer.json.JSONComponentSerializer
 import net.md_5.bungee.chat.ComponentSerializer
 import org.bukkit.ChatColor
 import org.bukkit.entity.Player
+import java.net.InetSocketAddress
 import java.util.*
 
 /**
@@ -18,6 +19,7 @@ class BukkitPlatformPlayer(
 
     override val name: String = handle.name
     override val uuid: UUID = handle.uniqueId
+    override val address: InetSocketAddress get() = handle.address
 
     override fun sendMessage(message: String) {
         handle.sendMessage(ChatColor.translateAlternateColorCodes('&', message))

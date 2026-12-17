@@ -1,6 +1,7 @@
 package io.github.theramu.servershout.common.platform.player
 
 import io.github.theramu.servershout.common.platform.command.PlatformCommandSender
+import java.net.InetSocketAddress
 import java.util.UUID
 
 /**
@@ -10,5 +11,6 @@ import java.util.UUID
 interface PlatformPlayer : PlatformCommandSender {
     val name: String
     val uuid: UUID
+    val address: InetSocketAddress
     fun isOnline(): Boolean
 }

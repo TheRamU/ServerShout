@@ -8,6 +8,7 @@ import net.kyori.adventure.text.serializer.gson.GsonComponentSerializer
 import net.md_5.bungee.api.ChatColor
 import net.md_5.bungee.api.connection.ProxiedPlayer
 import net.md_5.bungee.chat.ComponentSerializer
+import java.net.InetSocketAddress
 import java.util.*
 
 /**
@@ -20,6 +21,7 @@ class BungeePlatformPlayer : PlatformProxyPlayer {
     override val currentServer: BungeePlatformServer
     override val name: String
     override val uuid: UUID
+    override val address: InetSocketAddress get() = handle.address
 
     constructor(handle: ProxiedPlayer) : this(handle, BungeePlatformServer(handle.server.info))
 

@@ -10,6 +10,7 @@ import io.github.theramu.servershout.common.model.ChannelMessage
 import io.github.theramu.servershout.common.model.ShoutChannel
 import io.github.theramu.servershout.common.util.ColorUtil
 import io.github.theramu.servershout.common.util.UuidUtil
+import litebans.api.Database
 import net.kyori.adventure.text.Component
 import net.kyori.adventure.text.event.ClickEvent
 import net.kyori.adventure.text.serializer.legacy.LegacyComponentSerializer
@@ -30,6 +31,7 @@ class ShoutChannelService {
 
     private val api get() = ServerShoutApi.api as ServerShoutProxyApi
     private val platform get() = api.platform as ProxyPlatform
+    private val logger get() = api.logger
     private val pluginManager get() = platform.pluginManager
     private val proxyServer get() = platform.proxyServer
     private val tokenService get() = api.tokenService
@@ -302,7 +304,7 @@ class ShoutChannelService {
                     shoutMessage(message)
                 } catch (e: Exception) {
                     if (message.sender.isOnline()) message.sender.sendLanguageMessage("message.shout.failed")
-                    e.printStackTrace()
+                    logger.error("Failed to process shout message from {0}\n{1}", message.sender.name, e.stackTraceToString())
                 }
             }
         }, 0, 50)
@@ -313,6 +315,12 @@ class ShoutChannelService {
         val server = channelMessage.server
         val channel = channelMessage.channel
         var content = channelMessage.content
+
+        // 在扣费前检查禁言
+        if (isMutedByLiteBans(sender)) {
+            if (sender.isOnline()) sender.sendLanguageMessage("message.shout.muted")
+            return
+        }
 
         var tokenCostName: String? = null
         var balanceAmount = 1L
@@ -399,6 +407,13 @@ class ShoutChannelService {
                 platform.consoleCommandSender.sendLanguageMessage("message.logging.format-full", channelName, replacedServerName, sender.name, content)
             }
         }
+    }
+
+    private fun isMutedByLiteBans(player: PlatformProxyPlayer): Boolean {
+        if (!pluginManager.isPluginEnabled("LiteBans") && !pluginManager.isPluginEnabled("litebans")) {
+            return false
+        }
+        return Database.get().isPlayerMuted(player.uuid, player.address.address?.hostAddress)
     }
 
     private fun String.replaceLuckPermsPlaceholders(player: PlatformProxyPlayer): String {

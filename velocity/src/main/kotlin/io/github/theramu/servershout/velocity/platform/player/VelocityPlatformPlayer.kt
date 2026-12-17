@@ -8,6 +8,7 @@ import io.github.theramu.servershout.common.util.ColorUtil
 import io.github.theramu.servershout.velocity.ServerShoutVelocityPlugin
 import io.github.theramu.servershout.velocity.platform.server.VelocityPlatformServer
 import net.kyori.adventure.text.Component
+import java.net.InetSocketAddress
 import java.util.*
 
 /**
@@ -20,6 +21,7 @@ class VelocityPlatformPlayer : PlatformProxyPlayer {
     override val currentServer: VelocityPlatformServer
     override val name: String
     override val uuid: UUID
+    override val address: InetSocketAddress get() = handle.remoteAddress
 
     constructor(handle: Player) : this(handle, VelocityPlatformServer(handle.currentServer()))
 

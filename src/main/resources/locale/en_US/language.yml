@@ -66,6 +66,7 @@ message:
     success: "&aMessage sent, remaining &f{0} &aquantity is &f{1}"
     success-free: "&aMessage sent!"
     sending: "&cThe previous message hasn't been sent yet, please try again later!"
+    muted: "&cYou have been muted, you cannot send messages!"
     failed: "&cMessage sending failed! Please try again later."
   join:
     expired: "&cThis information has expired!"

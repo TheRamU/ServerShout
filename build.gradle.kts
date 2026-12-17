@@ -22,6 +22,7 @@ subprojects {
         maven("https://oss.sonatype.org/content/groups/public/")
         maven("https://hub.spigotmc.org/nexus/content/repositories/snapshots/")
         maven("https://repo.papermc.io/repository/maven-public/")
+        maven("https://jitpack.io")
     }
 
     dependencies {
@@ -37,6 +38,7 @@ subprojects {
         compileOnly("net.kyori:adventure-text-serializer-gson:4.17.0")
         compileOnly("net.kyori:adventure-text-serializer-legacy:4.17.0")
         compileOnly("net.kyori:adventure-text-minimessage:4.17.0")
+        compileOnly("com.gitlab.ruany:LiteBansAPI:0.6.1")
     }
 
     tasks {
