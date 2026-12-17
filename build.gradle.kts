@@ -1,4 +1,6 @@
 import com.github.jengelman.gradle.plugins.shadow.tasks.ShadowJar
+import org.jetbrains.kotlin.gradle.dsl.JvmTarget
+import org.jetbrains.kotlin.gradle.tasks.KotlinCompile
 
 plugins {
     kotlin("jvm") version "1.9.21"
@@ -13,9 +15,19 @@ repositories {
     mavenCentral()
 }
 
+val defaultJavaVersion = 8
+val moduleJavaVersions = mapOf("folia" to 17, "velocity" to 17)
+
 subprojects {
     apply(plugin = "kotlin")
     apply(plugin = "com.gradleup.shadow")
+
+    val targetJavaVersion = moduleJavaVersions[name] ?: defaultJavaVersion
+
+    java {
+        sourceCompatibility = JavaVersion.toVersion(targetJavaVersion)
+        targetCompatibility = JavaVersion.toVersion(targetJavaVersion)
+    }
 
     repositories {
         mavenCentral()
@@ -42,6 +54,18 @@ subprojects {
     }
 
     tasks {
+
+        withType<JavaCompile>().configureEach {
+            options.encoding = "UTF-8"
+            options.release.set(targetJavaVersion)
+        }
+
+        withType<KotlinCompile>().configureEach {
+            compilerOptions {
+                jvmTarget.set(JvmTarget.fromTarget(if (targetJavaVersion == 8) "1.8" else "$targetJavaVersion"))
+                freeCompilerArgs.add("-Xjdk-release=${jvmTarget.get().target}")
+            }
+        }
 
         processResources {
             filesMatching("*.yml") {

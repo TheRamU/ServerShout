@@ -2,6 +2,10 @@ repositories {
     maven("https://repo.extendedclip.com/content/repositories/placeholderapi/")
 }
 
+java {
+    disableAutoTargetJvm()
+}
+
 dependencies {
     implementation(project(":common"))
     implementation(project(":folia"))

@@ -10,7 +10,7 @@ ServerShout 是一款适用于 BungeeCord/Velocity/Bukkit 的跨服喊话与邀�
 
 要构建 ServerShout，需要以下环境：
 
-- JDK 8 或更高
+- JDK 17 或更高
 - Git
 
 请按照以下步骤进行构建：

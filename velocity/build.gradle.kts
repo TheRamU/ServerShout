@@ -9,7 +9,3 @@ dependencies {
     compileOnly("net.luckperms:api:5.4")
 }
 
-val targetJavaVersion = 17
-kotlin {
-    jvmToolchain(targetJavaVersion)
-}

@@ -10,7 +10,7 @@ For more detailed information, please visit our [resource](https://www.spigotmc.
 
 Requirements for building ServerShout:
 
-- JDK 8 or newer
+- JDK 17 or newer
 - Git
 
 Please follow these steps to build:
